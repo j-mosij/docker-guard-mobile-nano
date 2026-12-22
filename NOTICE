@@ -1,0 +1,32 @@
+Docker Guard · Mobile Control · Nano Node Agent
+Copyright (c) 2026 j-mosij (https://github.com/j-mosij)
+
+All rights reserved under the terms of the Creative Commons
+Attribution-NonCommercial-NoDerivatives 4.0 International License (CC BY-NC-ND 4.0).
+
+IMPORTANT — FORKING, SHARING, AND RE-USE RULES
+
+1. Attribution is mandatory. Any public use, display, or redistribution
+   (including forks) must clearly credit:
+     Copyright (c) 2026 j-mosij
+     Source: https://github.com/j-mosij/docker-guard-mobile-nano
+     License: CC BY-NC-ND 4.0
+
+2. NoDerivatives. You may not distribute modified versions of this code,
+   documentation, or derived works. Forks that alter the source and publish
+   the altered source violate the license.
+
+3. NonCommercial. Commercial use of any kind is prohibited without prior
+   written permission from the copyright holder.
+
+4. No claim of ownership. Forking on GitHub does not transfer copyright.
+   The original author retains all rights.
+
+5. Security boundary. Never place private keys, seed phrases, or signing
+   material inside the guard-proxy, cli-sandbox, or nano_agent queue path.
+   Treat the proxy allowlist as defense-in-depth only.
+
+Violation of these terms may result in DMCA takedown notices and other
+legal remedies.
+
+Contact the repository owner for commercial licensing or permission requests.
