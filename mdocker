@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+CONTEXT_NAME="${MOBILE_DOCKER_CONTEXT:-mobile-host}"
+CMD="${1:-ps}"
+shift || true
+
+case "$CMD" in
+  ps|logs|stats|inspect)
+    docker --context "$CONTEXT_NAME" "$CMD" "$@"
+    ;;
+  guard-status)
+    docker --context "$CONTEXT_NAME" ps --filter "name=guard"
+    ;;
+  exec-safe)
+    # Usage: mdocker exec-safe <service> <command...>
+    SVC="${1:?service required}"; shift
+    docker --context "$CONTEXT_NAME" compose exec -T "$SVC" "$@"
+    ;;
+  *)
+    echo "Usage: mdocker {ps|logs|stats|inspect|guard-status|exec-safe}" >&2
+    exit 2
+    ;;
+esac

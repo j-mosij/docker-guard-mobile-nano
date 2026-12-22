@@ -1,0 +1,29 @@
+services:
+  guard-proxy:
+    build: .
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    networks: [guard_net]
+    restart: unless-stopped
+
+  cli-sandbox:
+    image: alpine:3.21
+    depends_on: [guard-proxy]
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      HTTP_PROXY: "http://guard-proxy:8888"
+      HTTPS_PROXY: "http://guard-proxy:8888"
+      NO_PROXY: "localhost,127.0.0.1"
+    volumes:
+      - ./workspace:/workspace:rw
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    networks: [guard_net]
+    command: ["sh", "-c", "sleep infinity"]
+
+networks:
+  guard_net:
+    internal: false
